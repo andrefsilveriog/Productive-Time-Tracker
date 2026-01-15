@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Productive vs Unproductive Tracker</title>
+  <meta name="description" content="Track productive vs unproductive time with manual toggling, synced with Firestore." />
+  <meta name="theme-color" content="#0b0b0c" />
+
+  <link rel="manifest" href="./assets/manifest.json" />
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">⏱️</div>
+        <div>
+          <div class="brandTitle">Productive Tracker</div>
+          <div class="brandSub" id="statusLine">Connecting…</div>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button class="tabBtn isActive" data-tab="tracker" role="tab" aria-selected="true">Tracker</button>
+        <button class="tabBtn" data-tab="stats" role="tab" aria-selected="false">Stats</button>
+        <button class="tabBtn" data-tab="settings" role="tab" aria-selected="false">Settings</button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section id="tab-tracker" class="tabPanel isActive" role="tabpanel"></section>
+      <section id="tab-stats" class="tabPanel" role="tabpanel"></section>
+      <section id="tab-settings" class="tabPanel" role="tabpanel"></section>
+    </main>
+
+    <footer class="footer">
+      <div class="footerLeft">
+        <span class="muted">Keyboard:</span>
+        <span class="kbd">G</span> green,
+        <span class="kbd">R</span> red,
+        <span class="kbd">B</span> break,
+        <span class="kbd">U</span> undo,
+        <span class="kbd">Space</span> quick toggle
+      </div>
+      <div class="footerRight">
+        <button id="btnExport" class="btn btnGhost">Export</button>
+        <label class="btn btnGhost" for="importFile" style="cursor:pointer;">Import</label>
+        <input id="importFile" type="file" accept="application/json" hidden />
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog id="modal" class="modal">
+    <form method="dialog" class="modalCard" id="modalForm">
+      <div class="modalHead">
+        <div class="modalTitle" id="modalTitle">Modal</div>
+        <button class="iconBtn" value="cancel" aria-label="Close">✕</button>
+      </div>
+      <div class="modalBody" id="modalBody"></div>
+      <div class="modalFoot" id="modalFoot">
+        <button class="btn btnGhost" value="cancel">Cancel</button>
+        <button class="btn" id="modalPrimary" value="default">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
